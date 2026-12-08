@@ -1,0 +1,3690 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F172C" />
+    <meta
+      name="description"
+      content="بوابة الطالب الشخصية - كلية الحاسبات والمعلومات، جامعة الأقصر"
+    />
+    <title>بوابة الطالب | كلية الحاسبات والمعلومات - جامعة الأقصر</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap");
+
+      :root {
+        color-scheme: light;
+        --navy: #0f172c;
+        --navy-2: #172441;
+        --accent: #426fe8;
+        --accent-2: #315bd1;
+        --accent-soft: #eaf0ff;
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-2: #f8faff;
+        --text: #17213a;
+        --muted: #71809c;
+        --line: #e4e9f2;
+        --green: #15845b;
+        --green-soft: #e8f7f0;
+        --amber: #a86b13;
+        --amber-soft: #fff5e4;
+        --red: #b83d4a;
+        --red-soft: #fff0f1;
+        --shadow: 0 12px 36px rgba(15, 23, 44, 0.07);
+        --radius: 20px;
+        --font: "Cairo", Tahoma, Arial, sans-serif;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --navy: #0f172c;
+        --navy-2: #182541;
+        --accent: #8ba8ff;
+        --accent-2: #a9beff;
+        --accent-soft: #202f50;
+        --bg: #0b1121;
+        --surface: #121c32;
+        --surface-2: #17233d;
+        --text: #edf2ff;
+        --muted: #a0aec8;
+        --line: #293753;
+        --green: #72d5a8;
+        --green-soft: #17382f;
+        --amber: #f3c477;
+        --amber-soft: #3a2d1b;
+        --red: #ff929d;
+        --red-soft: #3b222b;
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        min-width: 320px;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 15px;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid color-mix(in srgb, var(--accent) 36%, transparent);
+        outline-offset: 3px;
+      }
+      img {
+        max-width: 100%;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .ltr {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+      }
+      .app {
+        min-height: 100vh;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .brand-mark {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        color: #fff;
+        background: linear-gradient(145deg, #426fe8, #0f172c);
+        box-shadow: 0 9px 22px rgba(49, 91, 209, 0.24);
+      }
+      .brand-mark svg {
+        width: 27px;
+        height: 27px;
+      }
+      .brand-name {
+        color: var(--text);
+        font-size: 16px;
+        line-height: 1.55;
+        font-weight: 900;
+      }
+      .brand-sub {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .theme-btn,
+      .icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        padding: 0 13px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--text);
+        background: var(--surface);
+        font-size: 19px;
+        font-weight: 800;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          background 0.2s ease;
+      }
+      .theme-btn:hover,
+      .icon-btn:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .icon-btn {
+        width: 46px;
+        padding: 0;
+      }
+      .btn {
+        min-height: 47px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 9px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 900;
+        transition:
+          transform 0.2s ease,
+          filter 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #426fe8, #315bd1);
+        box-shadow: 0 8px 18px rgba(49, 91, 209, 0.2);
+      }
+      .btn-secondary {
+        color: var(--text);
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+      }
+      .btn-danger {
+        color: var(--red);
+        background: var(--red-soft);
+        border: 1px solid color-mix(in srgb, var(--red) 18%, transparent);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 99px;
+        color: #e4ebff;
+        background: rgba(255, 255, 255, 0.08);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #66e2ae;
+        box-shadow: 0 0 0 5px rgba(102, 226, 174, 0.13);
+      }
+
+      /* شاشة الدخول */
+      .login-screen {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(430px, 0.95fr);
+        background: var(--surface);
+      }
+      .login-visual {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 100vh;
+        padding: clamp(30px, 5vw, 76px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #fff;
+        background:
+          radial-gradient(
+            circle at 82% 14%,
+            rgba(97, 141, 255, 0.28),
+            transparent 29%
+          ),
+          radial-gradient(
+            circle at 6% 88%,
+            rgba(81, 119, 231, 0.24),
+            transparent 32%
+          ),
+          linear-gradient(145deg, #0a1021, #0f172c 58%, #1c2c50);
+      }
+      .login-visual::before,
+      .login-visual::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: orbit 18s linear infinite;
+      }
+      .login-visual::before {
+        width: 520px;
+        height: 520px;
+        inset-inline-end: -190px;
+        top: 12%;
+      }
+      .login-visual::after {
+        width: 360px;
+        height: 360px;
+        inset-inline-end: -110px;
+        top: 27%;
+        animation-direction: reverse;
+        animation-duration: 24s;
+      }
+      .login-visual .brand-name {
+        color: #fff;
+      }
+      .login-visual .brand-sub {
+        color: #b7c5e4;
+      }
+      .visual-copy {
+        max-width: 650px;
+        position: relative;
+        z-index: 1;
+        margin-block: 42px;
+        animation: riseIn 0.65s both;
+      }
+      .visual-copy h1 {
+        max-width: 600px;
+        margin: 22px 0 15px;
+        font-size: clamp(34px, 4vw, 56px);
+        line-height: 1.42;
+        font-weight: 900;
+      }
+      .visual-copy p {
+        max-width: 560px;
+        margin: 0;
+        color: #c5d0e9;
+        font-size: 16px;
+        line-height: 2.1;
+      }
+      .visual-panel {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 600px);
+        padding: 19px 21px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 19px;
+        background: rgba(255, 255, 255, 0.075);
+        backdrop-filter: blur(12px);
+      }
+      .visual-panel strong {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 15px;
+      }
+      .visual-panel p {
+        margin: 0;
+        color: #c5d0e9;
+        font-size: 13px;
+        line-height: 2;
+      }
+      .visual-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: #a8b6d3;
+        font-size: 11px;
+      }
+      .login-panel {
+        min-width: 0;
+        padding: 30px clamp(22px, 5vw, 76px);
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+      }
+      .login-top {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+        min-height: 54px;
+      }
+      .login-content {
+        width: min(100%, 460px);
+        margin: auto;
+        padding-block: 36px;
+        animation: riseIn 0.55s 0.08s both;
+      }
+      .login-content h2 {
+        margin: 0 0 9px;
+        color: var(--text);
+        font-size: 31px;
+        font-weight: 900;
+      }
+      .login-intro {
+        margin: 0 0 30px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 2;
+      }
+      .field {
+        margin-bottom: 19px;
+      }
+      .field label {
+        display: block;
+        margin-bottom: 9px;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 900;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--text);
+        background: var(--surface-2);
+        font-size: 15px;
+        transition:
+          border 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+      }
+      .field textarea {
+        min-height: 125px;
+        padding: 13px 16px;
+        resize: vertical;
+        line-height: 1.9;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: var(--accent);
+        outline: 0;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 13%, transparent);
+      }
+      .field input::placeholder,
+      .field textarea::placeholder {
+        color: var(--muted);
+        opacity: 0.75;
+      }
+      .password-input {
+        padding-inline-end: 82px !important;
+      }
+      .password-toggle {
+        position: absolute;
+        inset-block: 6px;
+        inset-inline-end: 7px;
+        width: 65px;
+        border: 0;
+        border-radius: 10px;
+        color: var(--accent);
+        background: transparent;
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .login-submit {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 5px;
+      }
+      .login-error {
+        min-height: 25px;
+        margin-top: 10px;
+        color: var(--red);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .login-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        margin-top: 22px;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--surface-2);
+      }
+      .alert-icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 18px;
+      }
+      .login-alert strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .login-alert p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+      }
+      .login-note {
+        margin-top: 16px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.8;
+        text-align: center;
+      }
+
+      /* هيكل البوابة */
+      .workspace {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 278px minmax(0, 1fr);
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        height: 100vh;
+        padding: 25px 17px 17px;
+        display: flex;
+        flex-direction: column;
+        border-inline-end: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .sidebar .brand {
+        padding: 0 8px 25px;
+      }
+      .nav-label {
+        margin: 7px 0 11px;
+        padding: 0 12px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .side-nav {
+        display: grid;
+        gap: 5px;
+      }
+      .nav-item {
+        width: 100%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 13px;
+        border: 0;
+        border-radius: 13px;
+        color: var(--muted);
+        background: transparent;
+        text-align: start;
+        font-size: 14px;
+        font-weight: 800;
+        transition:
+          color 0.2s ease,
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+      .nav-item:hover {
+        color: var(--text);
+        background: var(--surface-2);
+        transform: translateX(-2px);
+      }
+      .nav-item.active {
+        color: var(--accent);
+        background: var(--accent-soft);
+        box-shadow: inset -3px 0 0 var(--accent);
+      }
+      .nav-icon {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+        background: color-mix(in srgb, var(--accent) 9%, transparent);
+        font-size: 16px;
+      }
+      .sidebar-spacer {
+        flex: 1;
+      }
+      .sidebar-info {
+        margin-top: 18px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface-2);
+      }
+      .sidebar-info small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .sidebar-info strong {
+        display: block;
+        margin-top: 5px;
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .sidebar-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 15px 5px 0;
+      }
+      .sidebar-bottom small {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .main-area {
+        min-width: 0;
+        padding: 0 clamp(17px, 3vw, 44px) 45px;
+      }
+      .topbar {
+        min-height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-start {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .breadcrumb {
+        min-width: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .breadcrumb strong {
+        color: var(--text);
+      }
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .user-mini {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-inline-start: 13px;
+        border-inline-start: 1px solid var(--line);
+        min-width: 0;
+      }
+      .user-mini strong {
+        display: block;
+        max-width: 165px;
+        overflow: hidden;
+        color: var(--text);
+        font-size: 13px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .user-mini small {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .avatar {
+        position: relative;
+        width: 43px;
+        height: 43px;
+        flex: 0 0 43px;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        border: 2px solid color-mix(in srgb, var(--accent) 25%, var(--surface));
+        border-radius: 14px;
+        color: #fff;
+        background: var(--navy);
+        font-size: 13px;
+        font-weight: 900;
+      }
+      .avatar span {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        z-index: 0;
+      }
+      .avatar img {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .mobile-menu-btn {
+        display: none;
+      }
+      .page-content {
+        max-width: 1550px;
+        margin: 0 auto;
+        padding-top: 29px;
+      }
+      .page-view {
+        animation: pageEnter 0.3s ease both;
+      }
+      .page-heading {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 23px;
+      }
+      .page-heading h1 {
+        margin: 0;
+        color: var(--text);
+        font-size: clamp(25px, 2.4vw, 32px);
+        line-height: 1.45;
+        font-weight: 900;
+      }
+      .page-heading p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--muted);
+        background: var(--surface);
+        font-size: 12px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+      .tag-demo {
+        color: var(--amber);
+        border-color: color-mix(in srgb, var(--amber) 24%, var(--line));
+        background: var(--amber-soft);
+      }
+      .tag-green {
+        color: var(--green);
+        border-color: color-mix(in srgb, var(--green) 22%, var(--line));
+        background: var(--green-soft);
+      }
+      .card {
+        min-width: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+      .section-card {
+        padding: 21px;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+      .section-head h2 {
+        margin: 0;
+        color: var(--text);
+        font-size: 17px;
+        font-weight: 900;
+      }
+      .section-head p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .stat-card {
+        position: relative;
+        min-height: 145px;
+        padding: 18px;
+        overflow: hidden;
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+      .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 17px 36px rgba(15, 23, 44, 0.11);
+      }
+      .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+      }
+      .stat-label {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .stat-icon {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 19px;
+      }
+      .stat-value {
+        display: block;
+        margin-top: 13px;
+        color: var(--text);
+        font-size: 29px;
+        line-height: 1.2;
+        font-weight: 900;
+      }
+      .stat-value small {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .stat-caption {
+        display: block;
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .stat-accent {
+        position: absolute;
+        width: 85px;
+        height: 85px;
+        inset-inline-end: -40px;
+        bottom: -53px;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--accent) 8%, transparent);
+      }
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+        gap: 15px;
+        margin-top: 16px;
+      }
+      .profile-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--surface-2);
+      }
+      .profile-summary .avatar {
+        width: 58px;
+        height: 58px;
+        flex-basis: 58px;
+        border-radius: 17px;
+      }
+      .profile-summary strong {
+        display: block;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 900;
+      }
+      .profile-summary small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .detail-list {
+        display: grid;
+        margin-top: 10px;
+      }
+      .detail-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .detail-row:last-child {
+        border-bottom: 0;
+      }
+      .detail-row span {
+        color: var(--muted);
+      }
+      .detail-row strong {
+        max-width: 65%;
+        color: var(--text);
+        text-align: end;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+      }
+      .gpa-line {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .gpa-ring {
+        position: relative;
+        width: 104px;
+        height: 104px;
+        flex: 0 0 104px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(
+          var(--accent) 0 66.5%,
+          var(--line) 66.5% 100%
+        );
+        animation: ringIn 0.8s ease both;
+      }
+      .gpa-ring::before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border-radius: 50%;
+        background: var(--surface);
+      }
+      .gpa-ring strong {
+        position: relative;
+        z-index: 1;
+        color: var(--text);
+        font-size: 23px;
+      }
+      .gpa-copy strong {
+        display: block;
+        color: var(--text);
+        font-size: 17px;
+      }
+      .gpa-copy span {
+        display: block;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .info-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 15px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface-2);
+      }
+      .info-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 18px;
+      }
+      .info-banner strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .info-banner p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.9;
+      }
+      .quick-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+        margin-top: 16px;
+      }
+      .quick-link {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--muted);
+        background: var(--surface);
+        text-align: start;
+        transition: 0.2s ease;
+      }
+      .quick-link:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+      }
+      .quick-icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 18px;
+      }
+      .quick-link strong {
+        display: block;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .quick-link small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      /* محتوى الأقسام */
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+      }
+      .content-grid.single {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .identity-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .identity-item {
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface-2);
+      }
+      .identity-item small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .identity-item strong {
+        display: block;
+        margin-top: 6px;
+        color: var(--text);
+        font-size: 14px;
+        font-weight: 900;
+        overflow-wrap: anywhere;
+      }
+      .advisor-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--surface-2);
+      }
+      .advisor-symbol {
+        width: 60px;
+        height: 60px;
+        flex: 0 0 60px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 25px;
+      }
+      .advisor-card strong {
+        display: block;
+        color: var(--text);
+        font-size: 17px;
+        font-weight: 900;
+      }
+      .advisor-card small {
+        display: block;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .guidance-list {
+        display: grid;
+        gap: 10px;
+      }
+      .guidance-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface);
+      }
+      .guidance-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 17px;
+      }
+      .guidance-item strong {
+        display: block;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .guidance-item p {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .course-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .course-card {
+        min-width: 0;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--surface);
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .course-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .course-card.selected {
+        border-color: var(--accent);
+        background: color-mix(in srgb, var(--accent-soft) 48%, var(--surface));
+      }
+      .course-card.is-registered {
+        background: var(--surface-2);
+      }
+      .course-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .course-code {
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 900;
+      }
+      .course-card h3 {
+        margin: 5px 0 4px;
+        color: var(--text);
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      .course-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .course-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+        margin-top: 13px;
+        padding-top: 11px;
+        border-top: 1px solid var(--line);
+      }
+      .course-meta span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .course-check {
+        min-height: 38px;
+        padding: 0 12px;
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .course-check:disabled {
+        border-color: var(--line);
+        color: var(--muted);
+        background: var(--surface-2);
+        cursor: not-allowed;
+      }
+      .registration-bar {
+        position: sticky;
+        z-index: 8;
+        bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 16px;
+        padding: 14px 17px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: color-mix(in srgb, var(--surface) 92%, transparent);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+      }
+      .registration-bar strong {
+        display: block;
+        color: var(--text);
+        font-size: 15px;
+      }
+      .registration-bar small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .progress-track {
+        width: min(190px, 26vw);
+        height: 8px;
+        overflow: hidden;
+        margin-top: 8px;
+        border-radius: 99px;
+        background: var(--line);
+      }
+      .progress-track span {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #426fe8, #6fa5ff);
+        transition: width 0.25s;
+      }
+      .schedule-days {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+      .day-card {
+        min-width: 0;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--surface);
+      }
+      .day-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 11px;
+      }
+      .day-title strong {
+        color: var(--text);
+        font-size: 15px;
+      }
+      .day-title small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .class-item {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 10px;
+        padding: 11px 0;
+        border-top: 1px solid var(--line);
+      }
+      .class-time {
+        align-self: start;
+        padding: 6px 7px;
+        border-radius: 9px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        text-align: center;
+        font-size: 11px;
+        font-weight: 900;
+        direction: rtl;
+      }
+      .class-item strong {
+        display: block;
+        color: var(--text);
+        font-size: 13px;
+      }
+      .class-item small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.7;
+      }
+      .table-wrap {
+        width: 100%;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      .data-table th,
+      .data-table td {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: start;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .data-table th {
+        color: var(--muted);
+        background: var(--surface-2);
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .data-table td {
+        color: var(--text);
+      }
+      .data-table tr:last-child td {
+        border-bottom: 0;
+      }
+      .grade-chip {
+        display: inline-flex;
+        padding: 5px 9px;
+        border-radius: 8px;
+        color: var(--green);
+        background: var(--green-soft);
+        font-size: 11px;
+        font-weight: 900;
+      }
+      .amount {
+        direction: ltr;
+        unicode-bidi: isolate;
+        display: inline-block;
+        font-weight: 900;
+      }
+      .balance-card {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+      }
+      .balance-item {
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface-2);
+      }
+      .balance-item small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .balance-item strong {
+        display: block;
+        margin-top: 7px;
+        color: var(--text);
+        font-size: 20px;
+      }
+      .request-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+      .request-form .field {
+        margin: 0;
+      }
+      .request-form .full {
+        grid-column: 1 / -1;
+      }
+      .request-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .requests-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 13px;
+      }
+      .request-card {
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface);
+      }
+      .request-card strong {
+        color: var(--text);
+        font-size: 13px;
+      }
+      .request-card small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .request-card p {
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .announcement-list {
+        display: grid;
+        gap: 11px;
+      }
+      .announcement {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .announcement-icon {
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-size: 18px;
+      }
+      .announcement strong {
+        display: block;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .announcement p {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .announcement small {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .demo-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding: 12px 14px;
+        border: 1px solid color-mix(in srgb, var(--amber) 24%, var(--line));
+        border-radius: 13px;
+        color: var(--amber);
+        background: var(--amber-soft);
+        font-size: 12px;
+        line-height: 1.8;
+        font-weight: 800;
+      }
+      .demo-note span {
+        flex: 0 0 auto;
+      }
+      .mobile-overlay {
+        display: none;
+      }
+      .mobile-bottom-nav {
+        display: none;
+      }
+      .toast {
+        position: fixed;
+        z-index: 100;
+        inset-inline-start: 50%;
+        bottom: 24px;
+        width: min(calc(100% - 28px), 450px);
+        padding: 14px 17px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--text);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        font-size: 13px;
+        font-weight: 900;
+        text-align: center;
+        transform: translate(-50%, 18px);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.22s ease;
+      }
+      .toast.show {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+
+      @keyframes pageEnter {
+        from {
+          opacity: 0;
+          transform: translateY(9px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes riseIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes ringIn {
+        from {
+          transform: scale(0.88) rotate(-20deg);
+          opacity: 0.5;
+        }
+        to {
+          transform: scale(1) rotate(0);
+          opacity: 1;
+        }
+      }
+      @keyframes orbit {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @media (max-width: 1180px) {
+        .workspace {
+          grid-template-columns: 250px minmax(0, 1fr);
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .dashboard-grid {
+          grid-template-columns: minmax(0, 1fr) minmax(270px, 0.9fr);
+        }
+      }
+      @media (max-width: 960px) {
+        .workspace {
+          display: block;
+        }
+        .sidebar {
+          position: fixed;
+          inset-block: 0;
+          inset-inline-start: 0;
+          width: min(320px, 88vw);
+          height: 100dvh;
+          transform: translateX(110%);
+          transition: transform 0.25s ease;
+          box-shadow: var(--shadow);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mobile-overlay.open {
+          display: block;
+          position: fixed;
+          z-index: 29;
+          inset: 0;
+          background: rgba(3, 8, 20, 0.54);
+          backdrop-filter: blur(3px);
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+        .main-area {
+          padding-inline: clamp(15px, 3vw, 26px);
+          padding-bottom: 100px;
+        }
+        .mobile-bottom-nav {
+          position: fixed;
+          z-index: 25;
+          inset-inline: 11px;
+          bottom: 9px;
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 4px;
+          padding: 7px;
+          border: 1px solid var(--line);
+          border-radius: 18px;
+          background: color-mix(in srgb, var(--surface) 94%, transparent);
+          backdrop-filter: blur(17px);
+          box-shadow: var(--shadow);
+        }
+        .mobile-nav-item {
+          min-width: 0;
+          min-height: 54px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 2px;
+          padding: 3px;
+          border: 0;
+          border-radius: 12px;
+          color: var(--muted);
+          background: transparent;
+          font-size: 11px;
+          font-weight: 900;
+        }
+        .mobile-nav-item .mobile-nav-icon {
+          font-size: 18px;
+          line-height: 1.2;
+        }
+        .mobile-nav-item.active {
+          color: var(--accent);
+          background: var(--accent-soft);
+        }
+        .registration-bar {
+          bottom: 82px;
+        }
+      }
+      @media (max-width: 720px) {
+        .login-screen {
+          display: block;
+          background: var(--bg);
+        }
+        .login-visual {
+          display: none;
+        }
+        .login-panel {
+          min-height: 100vh;
+          padding: 18px 18px 26px;
+          background: var(--bg);
+        }
+        .login-panel .brand {
+          display: flex;
+        }
+        .login-top {
+          justify-content: space-between;
+        }
+        .login-content {
+          width: min(100%, 470px);
+          padding-block: 26px 18px;
+        }
+        .login-content h2 {
+          font-size: 28px;
+        }
+        .login-intro {
+          margin-bottom: 22px;
+          font-size: 14px;
+        }
+        .topbar {
+          min-height: 70px;
+        }
+        .breadcrumb {
+          max-width: 47vw;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          font-size: 12px;
+        }
+        .top-actions {
+          gap: 7px;
+        }
+        .user-mini {
+          padding-inline-start: 8px;
+          gap: 7px;
+        }
+        .user-mini strong {
+          max-width: 112px;
+          font-size: 11px;
+        }
+        .user-mini small {
+          display: none;
+        }
+        .avatar {
+          width: 39px;
+          height: 39px;
+          flex-basis: 39px;
+        }
+        .page-content {
+          padding-top: 22px;
+        }
+        .page-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          margin-bottom: 17px;
+          gap: 8px;
+        }
+        .page-heading h1 {
+          font-size: 24px;
+        }
+        .page-heading p {
+          margin-top: 3px;
+          font-size: 12px;
+        }
+        .tag {
+          padding: 6px 9px;
+          font-size: 10px;
+        }
+        .stats-grid {
+          gap: 9px;
+        }
+        .stat-card {
+          min-height: 122px;
+          padding: 12px;
+        }
+        .stat-label {
+          font-size: 11px;
+        }
+        .stat-icon {
+          width: 32px;
+          height: 32px;
+          font-size: 16px;
+        }
+        .stat-value {
+          margin-top: 10px;
+          font-size: 24px;
+        }
+        .stat-caption {
+          font-size: 10px;
+          line-height: 1.5;
+        }
+        .dashboard-grid,
+        .content-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .section-card {
+          padding: 16px;
+        }
+        .section-head h2 {
+          font-size: 15px;
+        }
+        .section-head p {
+          font-size: 11px;
+        }
+        .quick-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+        .quick-link {
+          padding: 10px;
+          gap: 8px;
+        }
+        .quick-link strong {
+          font-size: 11px;
+        }
+        .quick-link small {
+          font-size: 10px;
+        }
+        .identity-grid {
+          gap: 8px;
+        }
+        .identity-item {
+          padding: 11px;
+        }
+        .identity-item small {
+          font-size: 10px;
+        }
+        .identity-item strong {
+          font-size: 12px;
+        }
+        .course-grid,
+        .schedule-days {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .request-form {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .request-form .full,
+        .request-actions {
+          grid-column: 1;
+        }
+        .balance-card {
+          gap: 8px;
+        }
+        .balance-item {
+          padding: 11px;
+        }
+        .balance-item small {
+          font-size: 10px;
+        }
+        .balance-item strong {
+          font-size: 16px;
+        }
+        .registration-bar {
+          bottom: 80px;
+          padding: 11px 12px;
+          gap: 9px;
+        }
+        .registration-bar strong {
+          font-size: 13px;
+        }
+        .registration-bar small {
+          font-size: 10px;
+        }
+        .progress-track {
+          width: 112px;
+        }
+        .data-table thead {
+          display: none;
+        }
+        .data-table,
+        .data-table tbody,
+        .data-table tr,
+        .data-table td {
+          display: block;
+          width: 100%;
+        }
+        .data-table tr {
+          padding: 8px 13px;
+          border-bottom: 1px solid var(--line);
+        }
+        .data-table tr:last-child {
+          border-bottom: 0;
+        }
+        .data-table td {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 7px 0;
+          border: 0;
+          font-size: 12px;
+          text-align: end;
+        }
+        .data-table td::before {
+          content: attr(data-label);
+          flex: 0 0 37%;
+          color: var(--muted);
+          text-align: start;
+          font-size: 11px;
+          font-weight: 800;
+        }
+        .data-table td:first-child {
+          font-weight: 900;
+        }
+        .advisor-card {
+          padding: 14px;
+        }
+        .advisor-card strong {
+          font-size: 15px;
+        }
+        .advisor-card small {
+          font-size: 11px;
+        }
+        .demo-note {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 390px) {
+        .login-panel {
+          padding-inline: 14px;
+        }
+        .login-panel .brand-name {
+          font-size: 13px;
+        }
+        .login-panel .brand-sub {
+          font-size: 10px;
+        }
+        .brand-mark {
+          width: 42px;
+          height: 42px;
+          flex-basis: 42px;
+        }
+        .topbar-start {
+          gap: 7px;
+        }
+        .breadcrumb {
+          max-width: 42vw;
+          font-size: 11px;
+        }
+        .top-actions {
+          gap: 5px;
+        }
+        .user-mini strong {
+          display: none;
+        }
+        .user-mini {
+          padding-inline-start: 6px;
+          border: 0;
+        }
+        .theme-btn,
+        .icon-btn {
+          min-width: 40px;
+          min-height: 40px;
+        }
+        .page-heading h1 {
+          font-size: 21px;
+        }
+        .stat-card {
+          padding: 10px;
+        }
+        .stat-label {
+          font-size: 10px;
+        }
+        .stat-value {
+          font-size: 22px;
+        }
+        .stat-caption {
+          font-size: 9px;
+        }
+        .quick-link {
+          min-height: 62px;
+        }
+        .quick-link small {
+          display: none;
+        }
+        .registration-bar {
+          flex-wrap: wrap;
+        }
+        .registration-bar .btn {
+          flex: 1 1 100%;
+        }
+        .balance-card {
+          grid-template-columns: 1fr;
+        }
+        .data-table td::before {
+          flex-basis: 34%;
+        }
+        .page-heading p {
+          display: none;
+        }
+        .demo-note {
+          padding: 9px 11px;
+          line-height: 1.65;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      @media print {
+        body {
+          background: #fff;
+          color: #111;
+        }
+        .sidebar,
+        .topbar,
+        .mobile-bottom-nav,
+        .mobile-overlay,
+        .btn,
+        .theme-btn,
+        .mobile-menu-btn,
+        .demo-note {
+          display: none !important;
+        }
+        .workspace {
+          display: block;
+        }
+        .main-area {
+          padding: 0;
+        }
+        .card {
+          box-shadow: none;
+        }
+        .page-view.hidden {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- تسجيل الدخول -->
+      <section id="loginScreen" class="login-screen">
+        <div class="login-visual">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 7.5 12 3l8 4.5-8 4.5L4 7.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6.5 9v5.2c0 1.6 2.5 3.3 5.5 3.3s5.5-1.7 5.5-3.3V9M20 8v6"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="brand-name">
+              كلية الحاسبات والمعلومات<span class="brand-sub"
+                >جامعة الأقصر</span
+              >
+            </div>
+          </div>
+          <div class="visual-copy">
+            <span class="eyebrow"
+              ><span class="live-dot"></span> بوابة الطالب الشخصية</span
+            >
+            <h1>كل ما يخص رحلتك الجامعية في مكان واحد.</h1>
+            <p>
+              تابع بياناتك الأكاديمية، ومقرراتك، وجدولك الدراسي، ونتائجك،
+              وخدماتك الطلابية من لوحة واحدة سهلة الاستخدام.
+            </p>
+          </div>
+          <div class="visual-panel">
+            <strong>ملفك الأكاديمي بين يديك</strong>
+            <p>
+              واجهة شخصية منظمة لعرض بيانات الطالب والأقسام الجامعية المختلفة،
+              مع تجربة استخدام مريحة على الكمبيوتر والهاتف.
+            </p>
+          </div>
+          <div class="visual-foot">
+            <span>نسخة واجهة محاكاة محلية</span><span>جامعة الأقصر</span>
+          </div>
+        </div>
+        <div class="login-panel">
+          <div class="login-top">
+            <div class="brand">
+              <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 7.5 12 3l8 4.5-8 4.5L4 7.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M6.5 9v5.2c0 1.6 2.5 3.3 5.5 3.3s5.5-1.7 5.5-3.3V9M20 8v6"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="brand-name">
+                كلية الحاسبات والمعلومات<span class="brand-sub"
+                  >جامعة الأقصر</span
+                >
+              </div>
+            </div>
+            <button
+              class="theme-btn"
+              id="loginTheme"
+              type="button"
+              aria-label="تبديل الوضع"
+              title="تبديل الوضع"
+            >
+              ☾
+            </button>
+          </div>
+          <div class="login-content">
+            <h2>مرحباً بك</h2>
+            <p class="login-intro">
+              سجّل الدخول للوصول إلى ملفك الأكاديمي وخدماتك الجامعية.
+            </p>
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label for="studentId">كود الطالب</label>
+                <div class="input-wrap">
+                  <input
+                    id="studentId"
+                    name="studentId"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="username"
+                    placeholder="أدخل كود الطالب"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="password">كلمة المرور</label>
+                <div class="input-wrap">
+                  <input
+                    id="password"
+                    name="password"
+                    class="password-input"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="أدخل كلمة المرور"
+                    required
+                  /><button
+                    class="password-toggle"
+                    id="togglePassword"
+                    type="button"
+                  >
+                    إظهار
+                  </button>
+                </div>
+              </div>
+              <button class="btn btn-primary login-submit" type="submit">
+                تسجيل الدخول <span aria-hidden="true">←</span>
+              </button>
+              <div
+                class="login-error"
+                id="loginError"
+                role="alert"
+                aria-live="polite"
+              ></div>
+            </form>
+            <div class="login-alert">
+              <div class="alert-icon" aria-hidden="true">ⓘ</div>
+              <div>
+                <strong>ملاحظة حول البوابة</strong>
+                <p>
+                  هذه نسخة محاكاة محلية؛ لا تتصل بخوادم الجامعة ولا ترسل بيانات
+                  تسجيل الدخول إلى أي جهة.
+                </p>
+              </div>
+            </div>
+            <p class="login-note">
+              استخدم بيانات الدخول المخصصة لك. لا تشارك كلمة المرور مع الآخرين.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- مساحة الطالب -->
+      <section id="workspace" class="workspace hidden">
+        <div id="mobileOverlay" class="mobile-overlay"></div>
+        <aside id="sidebar" class="sidebar" aria-label="القائمة الجانبية">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 7.5 12 3l8 4.5-8 4.5L4 7.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M6.5 9v5.2c0 1.6 2.5 3.3 5.5 3.3s5.5-1.7 5.5-3.3V9M20 8v6"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="brand-name">
+              بوابة الطالب<span class="brand-sub"
+                >كلية الحاسبات والمعلومات</span
+              >
+            </div>
+          </div>
+          <div class="nav-label">القائمة الرئيسية</div>
+          <nav class="side-nav" aria-label="أقسام البوابة">
+            <button class="nav-item active" data-page="dashboard" type="button">
+              <span class="nav-icon">▦</span><span>نظرة عامة</span>
+            </button>
+            <button class="nav-item" data-page="profile" type="button">
+              <span class="nav-icon">♙</span><span>بياناتي الشخصية</span>
+            </button>
+            <button class="nav-item" data-page="advisor" type="button">
+              <span class="nav-icon">♧</span><span>الإرشاد الأكاديمي</span>
+            </button>
+            <button class="nav-item" data-page="registration" type="button">
+              <span class="nav-icon">▤</span><span>تسجيل المقررات</span>
+            </button>
+            <button class="nav-item" data-page="registered" type="button">
+              <span class="nav-icon">☷</span><span>المقررات المسجلة</span>
+            </button>
+            <button class="nav-item" data-page="schedule" type="button">
+              <span class="nav-icon">▦</span><span>الجدول الدراسي</span>
+            </button>
+            <button class="nav-item" data-page="results" type="button">
+              <span class="nav-icon">✧</span><span>النتائج والتقديرات</span>
+            </button>
+            <button class="nav-item" data-page="finance" type="button">
+              <span class="nav-icon">＄</span><span>الرسوم المالية</span>
+            </button>
+            <button class="nav-item" data-page="services" type="button">
+              <span class="nav-icon">▧</span><span>الخدمات والطلبات</span>
+            </button>
+            <button class="nav-item" data-page="announcements" type="button">
+              <span class="nav-icon">◉</span><span>الإعلانات</span>
+            </button>
+          </nav>
+          <div class="sidebar-spacer"></div>
+          <div class="sidebar-info">
+            <small>ملف الطالب</small
+            ><strong
+              >عثمان طاهر محمد<br /><span class="ltr">20233739</span></strong
+            >
+          </div>
+          <div class="sidebar-bottom">
+            <small>جامعة الأقصر</small
+            ><button class="btn btn-danger" id="logoutBtn" type="button">
+              <span>↪</span><span>تسجيل الخروج</span>
+            </button>
+          </div>
+        </aside>
+
+        <main class="main-area">
+          <header class="topbar">
+            <div class="topbar-start">
+              <button
+                class="icon-btn mobile-menu-btn"
+                id="menuToggle"
+                type="button"
+                aria-label="فتح القائمة"
+              >
+                ☰
+              </button>
+              <div class="breadcrumb">
+                بوابة الطالب <span aria-hidden="true">/</span>
+                <strong id="breadcrumbCurrent">نظرة عامة</strong>
+              </div>
+            </div>
+            <div class="top-actions">
+              <button
+                class="theme-btn"
+                id="appTheme"
+                type="button"
+                aria-label="تبديل الوضع"
+                title="تبديل الوضع"
+              >
+                ☾
+              </button>
+              <div class="user-mini">
+                <div class="avatar">
+                  <span>ع ط</span
+                  ><img
+                    class="student-photo"
+                    src="https://res.cloudinary.com/dhtsox7zq/image/upload/v1796762309/docstudy/3cf36d9daee23800b2975e776f390e1d1ca1bd93c21984140a3a29b6ae1eb898.jpg"
+                    alt="صورة عثمان طاهر محمد"
+                  />
+                </div>
+                <div>
+                  <strong>عثمان طاهر محمد</strong
+                  ><small class="ltr">20233739</small>
+                </div>
+              </div>
+            </div>
+          </header>
+          <div class="page-content">
+            <!-- الرئيسية -->
+            <section id="dashboardPage" class="page-view">
+              <div class="page-heading">
+                <div>
+                  <h1>أهلاً بك، عثمان طاهر محمد 👋</h1>
+                  <p>ملخص ملفك الأكاديمي ومتابعة أهم الخدمات الجامعية.</p>
+                </div>
+                <span class="tag tag-demo">● بيانات توضيحية</span>
+              </div>
+              <div class="demo-note">
+                <span>ⓘ</span>
+                <div>
+                  بعض الجداول والنتائج والرسوم المعروضة في الأقسام التالية
+                  بيانات افتراضية للتوضيح وليست سجلات رسمية من الجامعة.
+                </div>
+              </div>
+              <div class="stats-grid">
+                <article class="card stat-card">
+                  <div class="stat-top">
+                    <span class="stat-label">الفرقة الدراسية</span
+                    ><span class="stat-icon">⌂</span>
+                  </div>
+                  <strong class="stat-value">الثالثة</strong
+                  ><span class="stat-caption">القسم العلمي: نظم المعلومات</span
+                  ><span class="stat-accent"></span>
+                </article>
+                <article class="card stat-card">
+                  <div class="stat-top">
+                    <span class="stat-label">الساعات المجتازة</span
+                    ><span class="stat-icon">◷</span>
+                  </div>
+                  <strong class="stat-value">104 <small>ساعة</small></strong
+                  ><span class="stat-caption">إجمالي الساعات المجتازة</span
+                  ><span class="stat-accent"></span>
+                </article>
+                <article class="card stat-card">
+                  <div class="stat-top">
+                    <span class="stat-label">المعدل التراكمي</span
+                    ><span class="stat-icon">✦</span>
+                  </div>
+                  <strong class="stat-value">2.66 <small>/ 4</small></strong
+                  ><span class="stat-caption">التقدير العام: جيد</span
+                  ><span class="stat-accent"></span>
+                </article>
+                <article class="card stat-card">
+                  <div class="stat-top">
+                    <span class="stat-label">المشرف الأكاديمي</span
+                    ><span class="stat-icon">♧</span>
+                  </div>
+                  <strong class="stat-value" style="font-size: 22px"
+                    >حسني عباس</strong
+                  ><span class="stat-caption">قسم نظم المعلومات</span
+                  ><span class="stat-accent"></span>
+                </article>
+              </div>
+              <div class="dashboard-grid">
+                <article class="card section-card">
+                  <div class="section-head">
+                    <div>
+                      <h2>الملخص الأكاديمي</h2>
+                      <p>البيانات الأساسية لملفك الشخصي</p>
+                    </div>
+                    <span class="tag">الطالب</span>
+                  </div>
+                  <div class="profile-summary">
+                    <div class="avatar">
+                      <span>ع ط</span
+                      ><img
+                        class="student-photo"
+                        src="https://res.cloudinary.com/dhtsox7zq/image/upload/v1796762309/docstudy/3cf36d9daee23800b2975e776f390e1d1ca1bd93c21984140a3a29b6ae1eb898.jpg"
+                        alt="صورة الطالب"
+                      />
+                    </div>
+                    <div>
+                      <strong>عثمان طاهر محمد</strong
+                      ><small
+                        >كود الطالب: <bdi class="ltr">20233739</bdi></small
+                      >
+                    </div>
+                  </div>
+                  <div class="detail-list">
+                    <div class="detail-row">
+                      <span>الكلية</span
+                      ><strong>كلية الحاسبات والمعلومات</strong>
+                    </div>
+                    <div class="detail-row">
+                      <span>الجامعة</span><strong>جامعة الأقصر</strong>
+                    </div>
+                    <div class="detail-row">
+                      <span>القسم العلمي</span><strong>نظم المعلومات</strong>
+                    </div>
+                    <div class="detail-row">
+                      <span>المشرف الأكاديمي</span><strong>حسني عباس</strong>
+                    </div>
+                  </div>
+                </article>
+                <article class="card section-card">
+                  <div class="section-head">
+                    <div>
+                      <h2>المعدل والتقدير</h2>
+                      <p>المؤشرات الأكاديمية المسجلة في ملفك</p>
+                    </div>
+                  </div>
+                  <div class="gpa-line">
+                    <div class="gpa-ring"><strong>2.66</strong></div>
+                    <div class="gpa-copy">
+                      <strong>جيد</strong><span>المعدل التراكمي من 4.00</span
+                      ><span>الساعات المجتازة: 104 ساعة</span>
+                    </div>
+                  </div>
+                  <div class="info-banner">
+                    <div class="info-icon">✓</div>
+                    <div>
+                      <strong>ملفك الشخصي</strong>
+                      <p>
+                        يمكنك مراجعة بياناتك ومتابعة الجدول والنتائج والخدمات من
+                        القائمة الجانبية.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="quick-grid">
+                <button class="quick-link" data-page="profile" type="button">
+                  <span class="quick-icon">♙</span
+                  ><span
+                    ><strong>بياناتي الشخصية</strong
+                    ><small>عرض الملف الأكاديمي</small></span
+                  >
+                </button>
+                <button class="quick-link" data-page="advisor" type="button">
+                  <span class="quick-icon">♧</span
+                  ><span
+                    ><strong>المشرف الأكاديمي</strong
+                    ><small>بيانات الإرشاد الأكاديمي</small></span
+                  >
+                </button>
+                <button
+                  class="quick-link"
+                  data-page="registration"
+                  type="button"
+                >
+                  <span class="quick-icon">▤</span
+                  ><span
+                    ><strong>تسجيل المقررات</strong
+                    ><small>اختيار مقررات الفصل</small></span
+                  >
+                </button>
+                <button class="quick-link" data-page="schedule" type="button">
+                  <span class="quick-icon">▦</span
+                  ><span
+                    ><strong>الجدول الدراسي</strong
+                    ><small>المحاضرات والسكاشن</small></span
+                  >
+                </button>
+                <button class="quick-link" data-page="results" type="button">
+                  <span class="quick-icon">✧</span
+                  ><span
+                    ><strong>النتائج والتقديرات</strong
+                    ><small>عرض درجاتك</small></span
+                  >
+                </button>
+                <button class="quick-link" data-page="services" type="button">
+                  <span class="quick-icon">▧</span
+                  ><span
+                    ><strong>الخدمات والطلبات</strong
+                    ><small>إنشاء طلب ومتابعته</small></span
+                  >
+                </button>
+              </div>
+            </section>
+
+            <!-- بياناتي -->
+            <section id="profilePage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>بياناتي الشخصية</h1>
+                  <p>البيانات الشخصية والأكاديمية الخاصة بك.</p>
+                </div>
+                <span class="tag tag-demo">بيانات توضيحية</span>
+              </div>
+              <div class="content-grid">
+                <article class="card section-card">
+                  <div class="section-head">
+                    <div>
+                      <h2>البيانات الشخصية</h2>
+                      <p>معلومات الطالب الأساسية</p>
+                    </div>
+                  </div>
+                  <div class="profile-summary">
+                    <div
+                      class="avatar"
+                      style="width: 66px; height: 66px; flex-basis: 66px"
+                    >
+                      <span>ع ط</span
+                      ><img
+                        class="student-photo"
+                        src="https://res.cloudinary.com/dhtsox7zq/image/upload/v1796762309/docstudy/3cf36d9daee23800b2975e776f390e1d1ca1bd93c21984140a3a29b6ae1eb898.jpg"
+                        alt="صورة الطالب"
+                      />
+                    </div>
+                    <div>
+                      <strong>عثمان طاهر محمد</strong
+                      ><small>طالب بكلية الحاسبات والمعلومات</small>
+                    </div>
+                  </div>
+                  <div class="identity-grid" style="margin-top: 14px">
+                    <div class="identity-item">
+                      <small>الاسم بالكامل</small
+                      ><strong>عثمان طاهر محمد</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>كود الطالب</small
+                      ><strong class="ltr">20233739</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>الكلية</small><strong>الحاسبات والمعلومات</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>الجامعة</small><strong>جامعة الأقصر</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>القسم العلمي</small><strong>نظم المعلومات</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>البريد الجامعي</small><strong>osman.mohamed235@luxor.edu.eg</strong>
+                    </div>
+                  </div>
+                </article>
+                <article class="card section-card">
+                  <div class="section-head">
+                    <div>
+                      <h2>البيانات الأكاديمية</h2>
+                      <p>المستوى والمعدل والساعات</p>
+                    </div>
+                  </div>
+                  <div class="identity-grid">
+                    <div class="identity-item">
+                      <small>الفرقة الدراسية</small><strong>الثالثة</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>الساعات المجتازة</small><strong>104 ساعة</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>المعدل التراكمي</small
+                      ><strong>2.66 من 4.00</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>التقدير العام</small><strong>جيد</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>العام الجامعي</small
+                      ><strong>2026 / 2027 <small>(مثال توضيحي)</small></strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>حالة القيد</small
+                      ><strong>مستمر بالدراسة <small>(افتراضي)</small></strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>المشرف الأكاديمي</small><strong>حسني عباس</strong>
+                    </div>
+                    <div class="identity-item">
+                      <small>القسم العلمي</small><strong>نظم المعلومات</strong>
+                    </div>
+                  </div>
+                  <div class="info-banner">
+                    <div class="info-icon">ⓘ</div>
+                    <div>
+                      <strong>تحديث البيانات</strong>
+                      <p>
+                        بيانات التواصل الرسمية مثل الهاتف والبريد الجامعي يمكن
+                        إضافتها عند تزويدنا بها.
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- الإرشاد الأكاديمي -->
+            <section id="advisorPage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>الإرشاد الأكاديمي</h1>
+                  <p>بيانات المشرف ومتابعة الخطة الدراسية.</p>
+                </div>
+                <span class="tag tag-demo">ملف توضيحي</span>
+              </div>
+              <article class="card section-card">
+                <div class="advisor-card">
+                  <div class="advisor-symbol">♧</div>
+                  <div>
+                    <strong>حسني عباس</strong
+                    ><small>المشرف الأكاديمي · قسم نظم المعلومات</small>
+                  </div>
+                  <span class="tag tag-green" style="margin-inline-start: auto"
+                    >المشرف المحدد</span
+                  >
+                </div>
+                <div class="content-grid" style="margin-top: 15px">
+                  <div class="identity-item">
+                    <small>اسم المشرف</small><strong>حسني عباس</strong>
+                  </div>
+                  <div class="identity-item">
+                    <small>القسم العلمي</small><strong>نظم المعلومات</strong>
+                  </div>
+                  <div class="identity-item">
+                    <small>البريد الجامعي</small
+                    ><strong>osman.mohamed235@luxor.edu.eg</strong>
+                  </div>
+                  <div class="identity-item">
+                    <small>مواعيد المقابلة</small
+                    ><strong>تُحدد بالتنسيق مع القسم</strong>
+                  </div>
+                </div>
+              </article>
+              <article class="card section-card" style="margin-top: 15px">
+                <div class="section-head">
+                  <div>
+                    <h2>مهام الإرشاد الأكاديمي</h2>
+                    <p>أمثلة للخدمات التي يمكن متابعتها مع المشرف</p>
+                  </div>
+                </div>
+                <div class="guidance-list">
+                  <div class="guidance-item">
+                    <span class="guidance-icon">✓</span>
+                    <div>
+                      <strong>مراجعة الخطة الدراسية</strong>
+                      <p>التأكد من استيفاء متطلبات التخرج وترتيب المقررات.</p>
+                    </div>
+                  </div>
+                  <div class="guidance-item">
+                    <span class="guidance-icon">▤</span>
+                    <div>
+                      <strong>اختيار المقررات</strong>
+                      <p>
+                        مراجعة العبء الدراسي والمتطلبات السابقة قبل التسجيل.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="guidance-item">
+                    <span class="guidance-icon">◷</span>
+                    <div>
+                      <strong>متابعة المستوى الأكاديمي</strong>
+                      <p>
+                        مناقشة المعدل والساعات المجتازة والخطة المقترحة للفصل
+                        القادم.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </section>
+
+            <!-- تسجيل المقررات -->
+            <section id="registrationPage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>تسجيل المقررات</h1>
+                  <p>اختر مقررات الفصل الدراسي من القائمة التوضيحية التالية.</p>
+                </div>
+                <span class="tag tag-demo">خطة افتراضية</span>
+              </div>
+              <div class="demo-note">
+                <span>ⓘ</span>
+                <div>
+                  المقررات والحد الأقصى للساعات هنا أمثلة توضيحية وليست قائمة
+                  تسجيل معتمدة من الكلية.
+                </div>
+              </div>
+              <div class="card section-card">
+                <div class="section-head">
+                  <div>
+                    <h2>المقررات المقترحة</h2>
+                    <p>الساعات والمتطلبات السابقة موضحة لكل مقرر.</p>
+                  </div>
+                  <span class="tag">الحد الافتراضي: 18 ساعة</span>
+                </div>
+                <div id="courseList" class="course-grid"></div>
+              </div>
+              <div class="registration-bar">
+                <div>
+                  <strong
+                    >الساعات المختارة: <span id="selectedCredits">0</span> /
+                    18</strong
+                  ><small id="selectedCoursesText">لم تختر أي مقرر بعد</small>
+                  <div class="progress-track">
+                    <span id="creditProgress"></span>
+                  </div>
+                </div>
+                <button
+                  class="btn btn-primary"
+                  id="confirmRegistration"
+                  type="button"
+                >
+                  تأكيد التسجيل
+                </button>
+              </div>
+              <article
+                id="registrationReceipt"
+                class="card section-card hidden"
+                style="margin-top: 15px"
+              >
+                <div class="section-head">
+                  <div>
+                    <h2>تم تسجيل اختياراتك بنجاح</h2>
+                    <p id="receiptReference">رقم العملية</p>
+                  </div>
+                  <span class="tag tag-green">تم بنجاح</span>
+                </div>
+                <div id="receiptCourses" class="identity-grid"></div>
+                <div class="info-banner">
+                  <div class="info-icon">✓</div>
+                  <div>
+                    <strong>ملخص التسجيل</strong>
+                    <p id="receiptCredits"></p>
+                  </div>
+                </div>
+                <button
+                  id="printReceipt"
+                  class="btn btn-secondary"
+                  type="button"
+                >
+                  طباعة الملخص
+                </button>
+              </article>
+            </section>
+
+            <!-- المقررات المسجلة -->
+            <section id="registeredPage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>المقررات المسجلة</h1>
+                  <p>ملخص بالمقررات المسجلة للفصل الدراسي الحالي.</p>
+                </div>
+                <span class="tag tag-demo">بيانات افتراضية</span>
+              </div>
+              <div class="card section-card">
+                <div class="section-head">
+                  <div>
+                    <h2>الفصل الدراسي الأول</h2>
+                    <p>السنة الجامعية 2026 / 2027 — نموذج توضيحي</p>
+                  </div>
+                  <span class="tag tag-green"
+                    ><span id="registeredCredits">12</span> ساعة</span
+                  >
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>كود المقرر</th>
+                        <th>اسم المقرر</th>
+                        <th>الساعات</th>
+                        <th>الحالة</th>
+                      </tr>
+                    </thead>
+                    <tbody id="registeredTable"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="info-banner">
+                <div class="info-icon">ⓘ</div>
+                <div>
+                  <strong>ملحوظة</strong>
+                  <p>
+                    هذه المقررات معروضة لتوضيح شكل ملخص التسجيل. التسجيل الفعلي
+                    يتطلب اعتماد شؤون الطلاب.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- الجدول الدراسي -->
+            <section id="schedulePage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>الجدول الدراسي</h1>
+                  <p>مواعيد المحاضرات والسكاشن والقاعات.</p>
+                </div>
+                <span class="tag tag-demo">جدول توضيحي</span>
+              </div>
+              <div class="demo-note">
+                <span>ⓘ</span>
+                <div>
+                  هذا جدول افتراضي لتنظيم شكل الصفحة فقط؛ راجع الجدول المنشور من
+                  الكلية قبل حضور المحاضرات.
+                </div>
+              </div>
+              <div class="schedule-days" id="scheduleDays"></div>
+            </section>
+
+            <!-- النتائج -->
+            <section id="resultsPage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>النتائج والتقديرات</h1>
+                  <p>عرض المعدل التراكمي ونتائج مقررات سابقة.</p>
+                </div>
+                <span class="tag tag-demo">نتائج توضيحية</span>
+              </div>
+              <div class="stats-grid" style="margin-bottom: 15px">
+                <article class="card stat-card">
+                  <div class="stat-top">
+                    <span class="stat-label">المعدل التراكمي</span
+                    ><span class="stat-icon">✦</span>
+                  </div>
+                  <strong class="stat-value">2.66 <small>/ 4</small></strong
+                  ><span class="stat-caption"
+                    >حسب البيانات التي زودتني بها</span
+                  >
+                </article>
+                <article class="card stat-card">
+                  <div class="stat-top">
+                    <span class="stat-label">التقدير العام</span
+                    ><span class="stat-icon">✓</span>
+                  </div>
+                  <strong class="stat-value">جيد</strong
+                  ><span class="stat-caption">التقدير الحالي</span>
+                </article>
+              </div>
+              <article class="card section-card">
+                <div class="section-head">
+                  <div>
+                    <h2>نتائج فصل سابق</h2>
+                    <p>درجات افتراضية لشرح طريقة عرض النتائج.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>كود المقرر</th>
+                        <th>اسم المقرر</th>
+                        <th>الدرجة</th>
+                        <th>التقدير</th>
+                        <th>الساعات</th>
+                      </tr>
+                    </thead>
+                    <tbody id="resultsTable"></tbody>
+                  </table>
+                </div>
+              </article>
+            </section>
+
+            <!-- الرسوم -->
+            <section id="financePage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>الرسوم المالية</h1>
+                  <p>ملخص الرسوم والمدفوعات والإيصالات.</p>
+                </div>
+                <span class="tag tag-demo">أرقام افتراضية</span>
+              </div>
+              <div class="demo-note">
+                <span>ⓘ</span>
+                <div>
+                  القيم المالية التالية أمثلة تجريبية وليست بياناً مالياً
+                  حقيقياً أو مطالبة بالسداد.
+                </div>
+              </div>
+              <div class="balance-card" style="margin-bottom: 15px">
+                <div class="balance-item">
+                  <small>إجمالي المصروفات</small
+                  ><strong><span class="amount">6,000</span> ج.م</strong>
+                </div>
+                <div class="balance-item">
+                  <small>المبلغ المدفوع</small
+                  ><strong style="color: var(--green)"
+                    ><span class="amount">4,000</span> ج.م</strong
+                  >
+                </div>
+                <div class="balance-item">
+                  <small>المتبقي</small
+                  ><strong style="color: var(--amber)"
+                    ><span class="amount">2,000</span> ج.م</strong
+                  >
+                </div>
+              </div>
+              <article class="card section-card">
+                <div class="section-head">
+                  <div>
+                    <h2>سجل المدفوعات</h2>
+                    <p>حركات مالية تجريبية للعرض فقط.</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>رقم الإيصال</th>
+                        <th>التاريخ</th>
+                        <th>البيان</th>
+                        <th>المبلغ</th>
+                        <th>الحالة</th>
+                      </tr>
+                    </thead>
+                    <tbody id="paymentsTable"></tbody>
+                  </table>
+                </div>
+              </article>
+            </section>
+
+            <!-- الخدمات والطلبات -->
+            <section id="servicesPage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>الخدمات والطلبات</h1>
+                  <p>أنشئ طلباً شخصياً واحتفظ بمرجع لمتابعته.</p>
+                </div>
+                <span class="tag">خدمات الطالب</span>
+              </div>
+              <div class="content-grid">
+                <article class="card section-card">
+                  <div class="section-head">
+                    <div>
+                      <h2>إنشاء طلب جديد</h2>
+                      <p>سيتم حفظ الطلب داخل هذا المتصفح فقط.</p>
+                    </div>
+                  </div>
+                  <form id="requestForm" class="request-form">
+                    <div class="field">
+                      <label for="requestType">نوع الطلب</label
+                      ><select id="requestType" required>
+                        <option value="استفسار عام">استفسار عام</option>
+                        <option value="إفادة قيد">إفادة قيد</option>
+                        <option value="مراجعة نتيجة">مراجعة نتيجة</option>
+                        <option value="الخطة الدراسية">الخطة الدراسية</option>
+                        <option value="مقابلة المشرف">
+                          مقابلة المشرف الأكاديمي
+                        </option>
+                        <option value="شؤون مالية">استفسار مالي</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="requestSubject">عنوان الطلب</label
+                      ><input
+                        id="requestSubject"
+                        type="text"
+                        maxlength="90"
+                        placeholder="اكتب عنواناً مختصراً"
+                        required
+                      />
+                    </div>
+                    <div class="field full">
+                      <label for="requestDetails">تفاصيل الطلب</label
+                      ><textarea
+                        id="requestDetails"
+                        maxlength="800"
+                        placeholder="اكتب التفاصيل التي تريد الاحتفاظ بها..."
+                        required
+                      ></textarea>
+                    </div>
+                    <div class="request-actions">
+                      <button class="btn btn-primary" type="submit">
+                        حفظ الطلب</button
+                      ><button class="btn btn-secondary" type="reset">
+                        مسح الحقول
+                      </button>
+                    </div>
+                  </form>
+                </article>
+                <article class="card section-card">
+                  <div class="section-head">
+                    <div>
+                      <h2>خدمات قد تحتاجها</h2>
+                      <p>نماذج لخدمات شؤون الطلاب</p>
+                    </div>
+                  </div>
+                  <div class="guidance-list">
+                    <div class="guidance-item">
+                      <span class="guidance-icon">▤</span>
+                      <div>
+                        <strong>إفادة قيد</strong>
+                        <p>طلب مستند يوضح حالة القيد والفرقة الدراسية.</p>
+                      </div>
+                    </div>
+                    <div class="guidance-item">
+                      <span class="guidance-icon">✧</span>
+                      <div>
+                        <strong>التماس مراجعة نتيجة</strong>
+                        <p>الاستفسار عن إجراءات مراجعة درجات مقرر.</p>
+                      </div>
+                    </div>
+                    <div class="guidance-item">
+                      <span class="guidance-icon">♧</span>
+                      <div>
+                        <strong>موعد مع المشرف</strong>
+                        <p>تنسيق مقابلة لمراجعة الخطة الدراسية.</p>
+                      </div>
+                    </div>
+                    <div class="guidance-item">
+                      <span class="guidance-icon">＄</span>
+                      <div>
+                        <strong>استفسار مالي</strong>
+                        <p>طلب مراجعة بيان المصروفات والمدفوعات.</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <article class="card section-card" style="margin-top: 15px">
+                <div class="section-head">
+                  <div>
+                    <h2>طلباتي المحفوظة</h2>
+                    <p>سجل محلي للمتابعة الشخصية وليس نظام شكاوى رسمياً.</p>
+                  </div>
+                  <button
+                    class="btn btn-secondary"
+                    id="clearRequests"
+                    type="button"
+                  >
+                    مسح السجل
+                  </button>
+                </div>
+                <div id="requestsList" class="requests-list">
+                  <p class="muted">لا توجد طلبات محفوظة بعد.</p>
+                </div>
+              </article>
+              <div class="info-banner">
+                <div class="info-icon">ⓘ</div>
+                <div>
+                  <strong>تنبيه</strong>
+                  <p>
+                    حفظ الطلب هنا لا يرسله إلى الجامعة ولا ينشئ تذكرة رسمية.
+                    استخدم قنوات الكلية المعتمدة لتقديم الطلبات.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <!-- الإعلانات -->
+            <section id="announcementsPage" class="page-view hidden">
+              <div class="page-heading">
+                <div>
+                  <h1>الإعلانات والتنبيهات</h1>
+                  <p>نماذج للتنبيهات التي قد تظهر داخل بوابة الطالب.</p>
+                </div>
+                <span class="tag tag-demo">إعلانات افتراضية</span>
+              </div>
+              <div class="demo-note">
+                <span>ⓘ</span>
+                <div>
+                  هذه الإعلانات أمثلة تصميمية وليست قرارات أو مواعيد منشورة من
+                  جامعة الأقصر.
+                </div>
+              </div>
+              <div class="announcement-list">
+                <article class="announcement">
+                  <span class="announcement-icon">▤</span>
+                  <div>
+                    <strong>تذكير بمراجعة تسجيل المقررات</strong>
+                    <p>
+                      تأكد من مراجعة قائمة المقررات والساعات قبل اعتماد تسجيل
+                      الفصل الدراسي.
+                    </p>
+                    <small>تاريخ افتراضي: 10 ديسمبر 2026</small>
+                  </div>
+                </article>
+                <article class="announcement">
+                  <span class="announcement-icon">◷</span>
+                  <div>
+                    <strong>متابعة الجدول الدراسي</strong>
+                    <p>
+                      راجع مواعيد المحاضرات والسكاشن والقاعات قبل بداية الأسبوع
+                      الدراسي.
+                    </p>
+                    <small>تاريخ افتراضي: 14 ديسمبر 2026</small>
+                  </div>
+                </article>
+                <article class="announcement">
+                  <span class="announcement-icon">✧</span>
+                  <div>
+                    <strong>الإرشاد الأكاديمي</strong>
+                    <p>
+                      يمكنك تدوين استفساراتك وتجهيزها قبل مقابلة المشرف
+                      الأكاديمي.
+                    </p>
+                    <small>تنبيه عام توضيحي</small>
+                  </div>
+                </article>
+                <article class="announcement">
+                  <span class="announcement-icon">ⓘ</span>
+                  <div>
+                    <strong>تحديث البيانات الشخصية</strong>
+                    <p>تأكد من صحة بيانات التواصل المسجلة لدى شؤون الطلاب.</p>
+                    <small>تنبيه عام توضيحي</small>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </main>
+        <nav class="mobile-bottom-nav" aria-label="التنقل السريع">
+          <button
+            class="mobile-nav-item active"
+            data-page="dashboard"
+            type="button"
+          >
+            <span class="mobile-nav-icon">⌂</span><span>الرئيسية</span>
+          </button>
+          <button
+            class="mobile-nav-item"
+            data-page="registration"
+            type="button"
+          >
+            <span class="mobile-nav-icon">▤</span><span>التسجيل</span>
+          </button>
+          <button class="mobile-nav-item" data-page="schedule" type="button">
+            <span class="mobile-nav-icon">▦</span><span>الجدول</span>
+          </button>
+          <button class="mobile-nav-item" id="mobileMore" type="button">
+            <span class="mobile-nav-icon">☰</span><span>المزيد</span>
+          </button>
+        </nav>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const STUDENT = Object.freeze({
+          id: "20233739",
+          password: "102030",
+          name: "عثمان طاهر محمد",
+          department: "نظم المعلومات",
+          advisor: "حسني عباس",
+          passedHours: 104,
+          gpa: "2.66",
+          grade: "جيد",
+        });
+        const MAX_CREDITS = 18;
+        const PHOTO_URL =
+          "https://res.cloudinary.com/dhtsox7zq/image/upload/v1796762309/docstudy/3cf36d9daee23800b2975e776f390e1d1ca1bd93c21984140a3a29b6ae1eb898.jpg";
+        const COURSES = [
+          {
+            code: "IS301",
+            name: "قواعد البيانات المتقدمة",
+            credits: 3,
+            prerequisite: "اجتياز 75 ساعة",
+            minHours: 75,
+          },
+          {
+            code: "IS302",
+            name: "تحليل وتصميم النظم",
+            credits: 3,
+            prerequisite: "اجتياز 75 ساعة",
+            minHours: 75,
+          },
+          {
+            code: "CS303",
+            name: "شبكات الحاسب",
+            credits: 3,
+            prerequisite: "اجتياز 75 ساعة",
+            minHours: 75,
+          },
+          {
+            code: "CS304",
+            name: "هندسة البرمجيات",
+            credits: 3,
+            prerequisite: "اجتياز 75 ساعة",
+            minHours: 75,
+          },
+          {
+            code: "IS305",
+            name: "تطبيقات الويب",
+            credits: 3,
+            prerequisite: "اجتياز 90 ساعة",
+            minHours: 90,
+          },
+          {
+            code: "CS306",
+            name: "الذكاء الاصطناعي",
+            credits: 3,
+            prerequisite: "اجتياز 90 ساعة",
+            minHours: 90,
+          },
+          {
+            code: "IS401",
+            name: "مشروع التخرج",
+            credits: 2,
+            prerequisite: "اجتياز 120 ساعة",
+            minHours: 120,
+          },
+        ];
+        const SAMPLE_REGISTERED = [
+          {
+            code: "IS301",
+            name: "قواعد البيانات المتقدمة",
+            credits: 3,
+            status: "مسجل",
+          },
+          {
+            code: "IS302",
+            name: "تحليل وتصميم النظم",
+            credits: 3,
+            status: "مسجل",
+          },
+          { code: "CS303", name: "شبكات الحاسب", credits: 3, status: "مسجل" },
+          {
+            code: "CS304",
+            name: "هندسة البرمجيات",
+            credits: 3,
+            status: "مسجل",
+          },
+        ];
+        const SCHEDULE = [
+          {
+            day: "الأحد",
+            classes: [
+              {
+                time: "09:00 – 11:00",
+                name: "قواعد البيانات المتقدمة",
+                kind: "محاضرة",
+                place: "مدرج (1)",
+              },
+              {
+                time: "11:00 – 13:00",
+                name: "تطبيقات الويب",
+                kind: "معمل",
+                place: "معمل الحاسب (2)",
+              },
+            ],
+          },
+          {
+            day: "الاثنين",
+            classes: [
+              {
+                time: "10:00 – 12:00",
+                name: "شبكات الحاسب",
+                kind: "محاضرة",
+                place: "مدرج (2)",
+              },
+              {
+                time: "12:00 – 14:00",
+                name: "شبكات الحاسب",
+                kind: "تمارين",
+                place: "قاعة (3)",
+              },
+            ],
+          },
+          {
+            day: "الثلاثاء",
+            classes: [
+              {
+                time: "09:00 – 11:00",
+                name: "تحليل وتصميم النظم",
+                kind: "محاضرة",
+                place: "مدرج (1)",
+              },
+              {
+                time: "11:00 – 13:00",
+                name: "هندسة البرمجيات",
+                kind: "محاضرة",
+                place: "قاعة (4)",
+              },
+            ],
+          },
+          {
+            day: "الأربعاء",
+            classes: [
+              {
+                time: "10:00 – 12:00",
+                name: "تطبيقات الويب",
+                kind: "تمارين",
+                place: "معمل الحاسب (1)",
+              },
+              {
+                time: "12:00 – 14:00",
+                name: "قواعد البيانات المتقدمة",
+                kind: "تمارين",
+                place: "معمل قواعد البيانات",
+              },
+            ],
+          },
+          {
+            day: "الخميس",
+            classes: [
+              {
+                time: "09:00 – 11:00",
+                name: "هندسة البرمجيات",
+                kind: "تمارين",
+                place: "قاعة (2)",
+              },
+            ],
+          },
+        ];
+        const RESULTS = [
+          {
+            code: "IS201",
+            name: "مقدمة في نظم المعلومات",
+            mark: "78 / 100",
+            grade: "جيد جداً",
+            credits: 3,
+          },
+          {
+            code: "CS202",
+            name: "هياكل البيانات",
+            mark: "72 / 100",
+            grade: "جيد",
+            credits: 3,
+          },
+          {
+            code: "IS203",
+            name: "تحليل الأعمال",
+            mark: "81 / 100",
+            grade: "جيد جداً",
+            credits: 3,
+          },
+          {
+            code: "MA204",
+            name: "الإحصاء والاحتمالات",
+            mark: "66 / 100",
+            grade: "مقبول",
+            credits: 3,
+          },
+          {
+            code: "CS205",
+            name: "البرمجة كائنية التوجه",
+            mark: "75 / 100",
+            grade: "جيد",
+            credits: 3,
+          },
+        ];
+        const PAYMENTS = [
+          {
+            ref: "EG-26091",
+            date: "15 سبتمبر 2026",
+            title: "سداد جزء من المصروفات",
+            amount: "2,500",
+            status: "مدفوع",
+          },
+          {
+            ref: "EG-26144",
+            date: "20 أكتوبر 2026",
+            title: "استكمال قسط دراسي",
+            amount: "1,500",
+            status: "مدفوع",
+          },
+        ];
+
+        const state = {
+          authenticated: false,
+          activePage: "dashboard",
+          selectedCourses: new Set(),
+          registeredCourses: SAMPLE_REGISTERED.map((course) => ({ ...course })),
+          requests: [],
+          toastTimer: null,
+          lastReceipt: null,
+        };
+        const $ = (selector, root = document) => root.querySelector(selector);
+        const $$ = (selector, root = document) => [
+          ...root.querySelectorAll(selector),
+        ];
+        const PAGE_NAMES = {
+          dashboard: "نظرة عامة",
+          profile: "بياناتي الشخصية",
+          advisor: "الإرشاد الأكاديمي",
+          registration: "تسجيل المقررات",
+          registered: "المقررات المسجلة",
+          schedule: "الجدول الدراسي",
+          results: "النتائج والتقديرات",
+          finance: "الرسوم المالية",
+          services: "الخدمات والطلبات",
+          announcements: "الإعلانات والتنبيهات",
+        };
+        const REQUESTS_KEY = `fciLuxorRequests_${STUDENT.id}_v2`;
+        const THEME_KEY = "fciLuxorTheme_v2";
+
+        function escapeHtml(value) {
+          return String(value).replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[char],
+          );
+        }
+        function showToast(message) {
+          const toast = $("#toast");
+          toast.textContent = message;
+          toast.classList.add("show");
+          clearTimeout(state.toastTimer);
+          state.toastTimer = setTimeout(
+            () => toast.classList.remove("show"),
+            2900,
+          );
+        }
+        function updateThemeButtons() {
+          const dark = document.documentElement.dataset.theme === "dark";
+          ["#loginTheme", "#appTheme"].forEach((selector) => {
+            const button = $(selector);
+            if (!button) return;
+            button.textContent = dark ? "☀" : "☾";
+            button.setAttribute(
+              "aria-label",
+              dark ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الداكن",
+            );
+            button.title = dark ? "الوضع الفاتح" : "الوضع الداكن";
+          });
+        }
+        function setTheme(theme) {
+          const next = theme === "dark" ? "dark" : "light";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem(THEME_KEY, next);
+          } catch (_) {
+            /* التخزين غير متاح */
+          }
+          updateThemeButtons();
+        }
+        function toggleTheme() {
+          setTheme(
+            document.documentElement.dataset.theme === "dark"
+              ? "light"
+              : "dark",
+          );
+        }
+        function renderCourses() {
+          const host = $("#courseList");
+          if (!host) return;
+          host.innerHTML = COURSES.map((course) => {
+            const locked = STUDENT.passedHours < course.minHours;
+            const alreadyRegistered = state.registeredCourses.some(
+              (item) => item.code === course.code,
+            );
+            const selected = state.selectedCourses.has(course.code);
+            const unavailable = locked || alreadyRegistered;
+            const buttonText = locked
+              ? "غير متاح"
+              : alreadyRegistered
+                ? "مسجل حالياً"
+                : selected
+                  ? "إزالة المقرر"
+                  : "إضافة المقرر";
+            const statusText = locked
+              ? "يتطلب ساعات أكثر"
+              : alreadyRegistered
+                ? "مسجل حالياً"
+                : "متاح";
+            return `<article class="course-card ${selected ? "selected" : ""} ${alreadyRegistered ? "is-registered" : ""}">
+        <div class="course-top"><div><span class="course-code">${escapeHtml(course.code)}</span><h3>${escapeHtml(course.name)}</h3><p>${escapeHtml(course.prerequisite)}</p></div><span class="tag ${unavailable ? "tag-demo" : "tag-green"}">${statusText}</span></div>
+        <div class="course-meta"><span>${course.credits} ساعات معتمدة</span><button class="course-check" type="button" data-course="${escapeHtml(course.code)}" ${unavailable ? "disabled" : ""}>${buttonText}</button></div>
+      </article>`;
+          }).join("");
+          updateCreditCounter();
+        }
+        function selectedCreditCount() {
+          return COURSES.filter((course) =>
+            state.selectedCourses.has(course.code),
+          ).reduce((sum, course) => sum + course.credits, 0);
+        }
+        function updateCreditCounter() {
+          const credits = selectedCreditCount();
+          $("#selectedCredits").textContent = credits;
+          $("#selectedCoursesText").textContent = state.selectedCourses.size
+            ? `تم اختيار ${state.selectedCourses.size} مقررات`
+            : "لم تختر أي مقرر بعد";
+          $("#creditProgress").style.width =
+            `${Math.min(100, (credits / MAX_CREDITS) * 100)}%`;
+          $("#confirmRegistration").disabled = credits === 0;
+        }
+        function renderRegistered() {
+          const host = $("#registeredTable");
+          if (!host) return;
+          const rows = state.registeredCourses;
+          host.innerHTML = rows
+            .map(
+              (item) =>
+                `<tr><td data-label="كود المقرر"><bdi class="ltr">${escapeHtml(item.code)}</bdi></td><td data-label="اسم المقرر">${escapeHtml(item.name)}</td><td data-label="الساعات">${item.credits}</td><td data-label="الحالة"><span class="grade-chip">${escapeHtml(item.status)}</span></td></tr>`,
+            )
+            .join("");
+          $("#registeredCredits").textContent = rows.reduce(
+            (sum, item) => sum + item.credits,
+            0,
+          );
+        }
+        function renderSchedule() {
+          $("#scheduleDays").innerHTML = SCHEDULE.map(
+            (day) =>
+              `<article class="day-card"><div class="day-title"><strong>${escapeHtml(day.day)}</strong><small>${day.classes.length} محاضرات / سكاشن</small></div>${day.classes.map((item) => `<div class="class-item"><span class="class-time">${escapeHtml(item.time)}</span><div><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.kind)} · ${escapeHtml(item.place)}</small></div></div>`).join("")}</article>`,
+          ).join("");
+        }
+        function renderResults() {
+          $("#resultsTable").innerHTML = RESULTS.map(
+            (item) =>
+              `<tr><td data-label="كود المقرر"><bdi class="ltr">${escapeHtml(item.code)}</bdi></td><td data-label="اسم المقرر">${escapeHtml(item.name)}</td><td data-label="الدرجة">${escapeHtml(item.mark)}</td><td data-label="التقدير"><span class="grade-chip">${escapeHtml(item.grade)}</span></td><td data-label="الساعات">${item.credits}</td></tr>`,
+          ).join("");
+        }
+        function renderPayments() {
+          $("#paymentsTable").innerHTML = PAYMENTS.map(
+            (item) =>
+              `<tr><td data-label="رقم الإيصال"><bdi class="ltr">${escapeHtml(item.ref)}</bdi></td><td data-label="التاريخ">${escapeHtml(item.date)}</td><td data-label="البيان">${escapeHtml(item.title)}</td><td data-label="المبلغ"><span class="amount">${escapeHtml(item.amount)}</span> ج.م</td><td data-label="الحالة"><span class="grade-chip">${escapeHtml(item.status)}</span></td></tr>`,
+          ).join("");
+        }
+        function setPage(page) {
+          if (!Object.prototype.hasOwnProperty.call(PAGE_NAMES, page)) return;
+          state.activePage = page;
+          $$(".page-view").forEach((section) =>
+            section.classList.toggle("hidden", section.id !== `${page}Page`),
+          );
+          $("#breadcrumbCurrent").textContent = PAGE_NAMES[page];
+          $$(".nav-item, .mobile-nav-item").forEach((button) =>
+            button.classList.toggle("active", button.dataset.page === page),
+          );
+          closeDrawer();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function openDrawer() {
+          $("#sidebar").classList.add("open");
+          $("#mobileOverlay").classList.add("open");
+        }
+        function closeDrawer() {
+          $("#sidebar").classList.remove("open");
+          $("#mobileOverlay").classList.remove("open");
+        }
+        function login(studentId, password) {
+          if (
+            studentId.trim() !== STUDENT.id ||
+            password !== STUDENT.password
+          ) {
+            $("#loginError").textContent =
+              "بيانات الدخول غير صحيحة. راجع كود الطالب وكلمة المرور.";
+            return false;
+          }
+          state.authenticated = true;
+          $("#loginError").textContent = "";
+          $("#loginScreen").classList.add("hidden");
+          $("#workspace").classList.remove("hidden");
+          setPage("dashboard");
+          showToast("مرحباً بك في ملفك الأكاديمي.");
+          return true;
+        }
+        function logout() {
+          if (!window.confirm("هل تريد تسجيل الخروج؟")) return;
+          state.authenticated = false;
+          $("#workspace").classList.add("hidden");
+          $("#loginScreen").classList.remove("hidden");
+          $("#studentId").value = "";
+          $("#password").value = "";
+          $("#password").type = "password";
+          $("#togglePassword").textContent = "إظهار";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        function handleCourseAction(event) {
+          const button = event.target.closest("[data-course]");
+          if (!button) return;
+          const code = button.dataset.course;
+          const course = COURSES.find((item) => item.code === code);
+          if (!course) return;
+          if (state.registeredCourses.some((item) => item.code === code)) {
+            showToast("هذا المقرر مسجل بالفعل.");
+            return;
+          }
+          if (STUDENT.passedHours < course.minHours) return;
+          if (state.selectedCourses.has(code)) {
+            state.selectedCourses.delete(code);
+          } else {
+            if (selectedCreditCount() + course.credits > MAX_CREDITS) {
+              showToast("لا يمكن تجاوز الحد الافتراضي البالغ 18 ساعة.");
+              return;
+            }
+            state.selectedCourses.add(code);
+          }
+          renderCourses();
+        }
+        function confirmRegistration() {
+          const credits = selectedCreditCount();
+          if (!credits) {
+            showToast("اختر مقرراً واحداً على الأقل أولاً.");
+            return;
+          }
+          const picked = COURSES.filter((course) =>
+            state.selectedCourses.has(course.code),
+          );
+          const names = picked.map((course) => course.name).join("، ");
+          if (
+            !window.confirm(
+              `هل تريد اعتماد الاختيارات التوضيحية؟\nالمقررات: ${names}\nإجمالي الساعات: ${credits}\n\nهذه عملية محاكاة محلية وليست تسجيلاً جامعياً.`,
+            )
+          )
+            return;
+          const reference = `SIM-${String(Date.now()).slice(-7)}`;
+          state.lastReceipt = {
+            reference,
+            credits,
+            courses: picked.map((course) => ({ ...course })),
+          };
+          const known = new Set(
+            state.registeredCourses.map((course) => course.code),
+          );
+          picked.forEach((course) => {
+            if (!known.has(course.code))
+              state.registeredCourses.push({
+                ...course,
+                status: "مضاف تجريبياً",
+              });
+          });
+          $("#receiptReference").textContent = `الرقم المرجعي: ${reference}`;
+          $("#receiptCourses").innerHTML = picked
+            .map(
+              (course) =>
+                `<div class="identity-item"><small><bdi class="ltr">${escapeHtml(course.code)}</bdi></small><strong>${escapeHtml(course.name)}</strong><small>${course.credits} ساعات معتمدة</small></div>`,
+            )
+            .join("");
+          $("#receiptCredits").textContent =
+            `عدد المقررات: ${picked.length} — إجمالي الساعات المختارة: ${credits} ساعة. هذا إيصال محاكاة محلي.`;
+          $("#registrationReceipt").classList.remove("hidden");
+          renderRegistered();
+          state.selectedCourses.clear();
+          renderCourses();
+          showToast(`تم حفظ الاختيار التجريبي بنجاح · ${reference}`);
+        }
+        function makeReference() {
+          return `طلب-${String(Date.now()).slice(-7)}`;
+        }
+        function loadRequests() {
+          try {
+            const parsed = JSON.parse(
+              localStorage.getItem(REQUESTS_KEY) || "[]",
+            );
+            if (Array.isArray(parsed))
+              state.requests = parsed.filter(
+                (item) =>
+                  item &&
+                  typeof item.subject === "string" &&
+                  typeof item.details === "string",
+              );
+          } catch (_) {
+            state.requests = [];
+          }
+          renderRequests();
+        }
+        function saveRequests() {
+          try {
+            localStorage.setItem(REQUESTS_KEY, JSON.stringify(state.requests));
+          } catch (_) {
+            showToast("تعذر حفظ الطلب داخل المتصفح.");
+          }
+        }
+        function renderRequests() {
+          const host = $("#requestsList");
+          if (!host) return;
+          if (!state.requests.length) {
+            host.innerHTML = '<p class="muted">لا توجد طلبات محفوظة بعد.</p>';
+            return;
+          }
+          host.innerHTML = state.requests
+            .slice()
+            .reverse()
+            .map(
+              (item) =>
+                `<article class="request-card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>${escapeHtml(item.subject)}</strong><small>${escapeHtml(item.ref)} · ${escapeHtml(item.type)}</small></div><p>${escapeHtml(item.details)}</p></article>`,
+            )
+            .join("");
+        }
+        function submitRequest(event) {
+          event.preventDefault();
+          const type = $("#requestType").value;
+          const subject = $("#requestSubject").value.trim();
+          const details = $("#requestDetails").value.trim();
+          if (!subject || !details) {
+            showToast("أكمل عنوان الطلب والتفاصيل أولاً.");
+            return;
+          }
+          state.requests.push({
+            ref: makeReference(),
+            type,
+            subject,
+            details,
+            createdAt: new Date().toISOString(),
+          });
+          saveRequests();
+          renderRequests();
+          $("#requestForm").reset();
+          showToast("تم حفظ الطلب على هذا الجهاز فقط.");
+        }
+
+        // ربط الصورة وإظهار الأحرف الأولى عند تعذر تحميلها.
+        $$(".student-photo").forEach((img) => {
+          img.addEventListener("error", () => {
+            img.style.display = "none";
+          });
+          img.src = PHOTO_URL;
+        });
+
+        // تحميل الإعدادات والبيانات المحلية.
+        try {
+          const savedTheme = localStorage.getItem(THEME_KEY);
+          if (savedTheme === "dark" || savedTheme === "light")
+            document.documentElement.dataset.theme = savedTheme;
+        } catch (_) {
+          /* تجاهل عدم توفر التخزين */
+        }
+        updateThemeButtons();
+        renderCourses();
+        renderRegistered();
+        renderSchedule();
+        renderResults();
+        renderPayments();
+        loadRequests();
+
+        // أحداث الواجهة.
+        $("#loginForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          login($("#studentId").value, $("#password").value);
+        });
+        $("#togglePassword").addEventListener("click", () => {
+          const input = $("#password");
+          input.type = input.type === "password" ? "text" : "password";
+          $("#togglePassword").textContent =
+            input.type === "password" ? "إظهار" : "إخفاء";
+        });
+        $("#loginTheme").addEventListener("click", toggleTheme);
+        $("#appTheme").addEventListener("click", toggleTheme);
+        $("#logoutBtn").addEventListener("click", logout);
+        $("#menuToggle").addEventListener("click", openDrawer);
+        $("#mobileMore").addEventListener("click", openDrawer);
+        $("#mobileOverlay").addEventListener("click", closeDrawer);
+        $("#courseList").addEventListener("click", handleCourseAction);
+        $("#confirmRegistration").addEventListener(
+          "click",
+          confirmRegistration,
+        );
+        $("#printReceipt").addEventListener("click", () => window.print());
+        $("#requestForm").addEventListener("submit", submitRequest);
+        $("#clearRequests").addEventListener("click", () => {
+          if (!state.requests.length) return;
+          if (
+            !window.confirm("هل تريد مسح جميع الطلبات المحفوظة على هذا الجهاز؟")
+          )
+            return;
+          state.requests = [];
+          saveRequests();
+          renderRequests();
+          showToast("تم مسح سجل الطلبات المحلي.");
+        });
+        document.addEventListener("click", (event) => {
+          const nav = event.target.closest("[data-page]");
+          if (nav) setPage(nav.dataset.page);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeDrawer();
+        });
+      })();
+    </script>
+  </body>
+</html>
